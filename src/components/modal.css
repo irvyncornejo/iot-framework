@@ -1,0 +1,58 @@
+/* Modal Component */
+.soft-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Dimmed backdrop */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.soft-modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.soft-modal {
+    background-color: var(--bg-color);
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.soft-modal-overlay.open .soft-modal {
+    transform: translateY(0);
+}
+
+.soft-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.soft-modal-body {
+    margin-bottom: var(--spacing-md);
+}
+
+.soft-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+}

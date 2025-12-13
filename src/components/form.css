@@ -1,0 +1,253 @@
+/* Form Elements & Inputs */
+
+/* Switch / Toggle */
+.soft-switch {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    background-color: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-inset);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.3s ease;
+}
+
+.soft-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--text-muted);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.soft-switch:checked::after {
+    left: 22px;
+    background-color: var(--accent-color);
+}
+
+/* Slider / Range (Thick Neumorphic Style) */
+.soft-slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 48px;
+    border-radius: 24px;
+    background-color: var(--bg-color);
+    box-shadow: var(--shadow-inset);
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    margin-top: 10px;
+    margin-bottom: 24px;
+    /* Space for labels */
+    /* Fill Logic */
+    background-image: linear-gradient(to right, var(--accent-color) 0%, var(--accent-color) var(--percent, 0%), transparent var(--percent, 0%), transparent 100%);
+    background-repeat: no-repeat;
+    /* Make sure gradient respects border radius - might need overflow hidden if not consistent, but wrapper has radius */
+    overflow: hidden;
+}
+
+/* We need inner shadow ON TOP of the gradient, so we might need a pseudo element or box-shadow overlay */
+/* Actually, `box-shadow: inset` renders over background-image. So standard inset shadow works! */
+
+.soft-slider-labels {
+    position: absolute;
+    bottom: -24px;
+    /* Move below */
+    width: 100%;
+    padding: 0 10px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    z-index: 10;
+    left: 0;
+}
+
+.soft-range {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    outline: none;
+    margin: 0;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* Range Thumb */
+.soft-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    box-shadow: 2px 2px 6px rgba(174, 174, 192, 0.4), -2px -2px 6px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 0;
+    position: relative;
+    z-index: 3;
+    /* Inner dimple on thumb */
+    background-image: radial-gradient(circle at center, transparent 30%, transparent 31%), radial-gradient(circle at center, var(--bg-color) 0%, var(--bg-color) 100%);
+}
+
+.soft-range::-webkit-slider-thumb::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    /* box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1), inset -1px -1px 2px rgba(255,255,255,0.5); */
+    /* subtle detail */
+}
+
+/* Dial (Knob) */
+.soft-dial-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Outer raised ring */
+    background: var(--bg-color);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    transition: box-shadow 0.3s ease;
+}
+
+.soft-dial-container:hover {
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+.soft-dial-track {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    /* Inner sunken track */
+    background: var(--bg-color);
+    box-shadow: var(--shadow-inset);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Conic Gradient for Fill */
+    /* We rotate -180deg so it starts from bottom or top? usually standard is from top (0deg). 
+       Let's assume 0deg is top. We want it to fill clockwise. */
+    background-image: conic-gradient(var(--accent-color) var(--deg, 0deg), transparent var(--deg, 0deg));
+    /* We need to mask the center so it looks like a ring */
+    /* Actually the inner knob covers it, but the corners might be sharp. 
+       Border radius 50% handles the outer shape. */
+}
+
+.soft-dial-center {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* Center raised knob */
+    background: var(--bg-color);
+    box-shadow: 4px 4px 10px rgba(174, 174, 192, 0.3), -4px -4px 10px rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: var(--text-main);
+    z-index: 2;
+    position: relative;
+    /* Ensure above background */
+}
+
+.soft-dial-ticks-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 1;
+    /* Above background/gradient */
+}
+
+.soft-dial-indicator-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 50%;
+    /* Radius length */
+    background: transparent;
+    transform-origin: top center;
+    /* Spin around center */
+    transform: translate(-50%, 0) rotate(var(--deg, 0deg));
+    /* Rotate based on value */
+    pointer-events: none;
+    z-index: 3;
+}
+
+.soft-dial-indicator-line::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    /* Offset from edge */
+    left: -1px;
+    width: 4px;
+    height: 12px;
+    background-color: var(--accent-color);
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* Inputs, Selects, Textareas */
+.soft-input-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.soft-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+    margin-left: 10px;
+}
+
+.soft-input,
+.soft-select,
+.soft-textarea {
+    width: 100%;
+    background-color: var(--bg-color);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-main);
+    box-shadow: var(--shadow-inset);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.soft-input:focus,
+.soft-select:focus,
+.soft-textarea:focus {
+    box-shadow: inset 2px 2px 4px rgba(174, 174, 192, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 1);
+}
+
+.soft-textarea {
+    resize: vertical;
+    min-height: 100px;
+}

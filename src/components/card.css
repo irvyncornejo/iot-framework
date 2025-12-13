@@ -1,0 +1,96 @@
+/* Cards */
+.soft-card {
+    background-color: var(--bg-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    padding: var(--spacing-lg);
+    border: var(--border-light);
+    /* Subtle highlight border */
+    width: 100%;
+    transition: box-shadow 0.3s ease;
+}
+
+.soft-card:hover {
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+
+
+/* Specific Cards for dashboard grid */
+.soft-card-sm {
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.soft-card-dark {
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    /* Dark neumorphism uses different shadow logic, often simplified for cleaner look */
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5), -5px -5px 15px rgba(255, 255, 255, 0.05);
+}
+
+.soft-card-dark h1,
+.soft-card-dark h2,
+.soft-card-dark h3,
+.soft-card-dark p,
+.soft-card-dark i {
+    color: var(--accent-text);
+}
+
+/* Fix buttons inside dark card */
+.soft-card-dark .soft-btn {
+    background-color: transparent;
+    box-shadow: none;
+    /* Remove default light shadows */
+    color: var(--accent-text);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.soft-card-dark .soft-btn:active {
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.soft-card-dark .soft-btn-primary {
+    background-color: var(--accent-text);
+    color: var(--accent-color);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+    /* Custom dark shadow */
+    border: none;
+}
+
+/* Add Device / Empty State Card */
+.soft-card-dashed {
+    background: transparent;
+    box-shadow: none;
+    border: 2px dashed rgba(153, 153, 153, 0.3);
+    /* muted text color approx */
+    border-radius: 40px;
+    /* Very rounded as per image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.soft-card-dashed:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-muted);
+}
+
+.soft-card-dashed .soft-btn {
+    /* Ensure the center button looks like the reference */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    color: var(--text-muted);
+    box-shadow: 6px 6px 12px rgba(174, 174, 192, 0.2), -6px -6px 12px rgba(255, 255, 255, 0.9);
+    /* soft raised */
+}

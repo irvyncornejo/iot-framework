@@ -1,0 +1,750 @@
+:root {
+  /* Colors */
+  --bg-color: #EBE7E0;
+  --text-main: #4A4A4A;
+  --text-muted: #999999;
+  --accent-color: #2A2A2A;
+  --accent-text: #FFFFFF;
+
+  /* Shadows - The Heart of Neumorphism */
+  /* Shadows - The Heart of Neumorphism */
+  /* Configurable Intensity (Default: Low/Subtle) */
+  --shadow-opacity-light: 0.8;
+  --shadow-opacity-dark: 0.1;
+  /* Reduced to match shadow-sm style */
+
+  /* Light source top-left */
+  --shadow-light: -6px -6px 12px rgba(255, 255, 255, var(--shadow-opacity-light));
+  --shadow-dark: 6px 6px 12px rgba(174, 174, 192, var(--shadow-opacity-dark));
+  --shadow-inset: inset 4px 4px 8px rgba(174, 174, 192, var(--shadow-opacity-dark)), inset -4px -4px 8px rgba(255, 255, 255, var(--shadow-opacity-light));
+
+  /* Borders */
+  --border-light: 1px solid rgba(255, 255, 255, 0.4);
+  /* Increased visibility since shadows are gone */
+
+  /* Spacing & Sizing */
+  --radius-xl: 32px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-round: 50%;
+
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+
+  /* Typography */
+  --font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}/* Minimal Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input {
+    font-family: inherit;
+    border: none;
+    outline: none;
+    background: none;
+}/* Typography */
+body {
+    font-size: var(--font-size-base);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: var(--font-weight-bold);
+    color: var(--text-main);
+    margin-bottom: var(--spacing-xs);
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-muted);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-main {
+    color: var(--text-main);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}/* Utilities */
+.d-flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.gap-sm {
+    gap: var(--spacing-sm);
+}
+
+.gap-md {
+    gap: var(--spacing-md);
+}
+
+.w-full {
+    width: 100%;
+}
+
+.mt-1 {
+    margin-top: var(--spacing-xs);
+}
+
+.mt-2 {
+    margin-top: var(--spacing-sm);
+}
+
+.mt-3 {
+    margin-top: var(--spacing-md);
+}
+
+.mb-1 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.mb-2 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.mb-3 {
+    margin-bottom: var(--spacing-md);
+}
+
+.p-3 {
+    padding: var(--spacing-lg);
+}
+
+/* Grid System & Layout */
+.container {
+    width: 100%;
+    padding-right: var(--spacing-sm);
+    padding-left: var(--spacing-sm);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+.grid {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+/* Shadow Intensity Utilities */
+.shadow-sm {
+    /* Softer, smaller shadows */
+    box-shadow: -3px -3px 6px rgba(255, 255, 255, 0.8), 3px 3px 6px rgba(174, 174, 192, 0.1) !important;
+}
+
+.shadow-md {
+    /* Default */
+    box-shadow: var(--shadow-light), var(--shadow-dark) !important;
+}
+
+.shadow-lg {
+    /* Deeper, more intense */
+    box-shadow: -10px -10px 20px rgba(255, 255, 255, 0.9), 10px 10px 20px rgba(174, 174, 192, 0.25) !important;
+}
+
+.shadow-none {
+    box-shadow: none !important;
+}
+
+.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Responsive Grid */
+@media (min-width: 768px) {
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .md\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .md\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 992px) {
+    .lg\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lg\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}/* Cards */
+.soft-card {
+    background-color: var(--bg-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    padding: var(--spacing-lg);
+    border: var(--border-light);
+    /* Subtle highlight border */
+    width: 100%;
+    transition: box-shadow 0.3s ease;
+}
+
+.soft-card:hover {
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+
+
+/* Specific Cards for dashboard grid */
+.soft-card-sm {
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.soft-card-dark {
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    /* Dark neumorphism uses different shadow logic, often simplified for cleaner look */
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.5), -5px -5px 15px rgba(255, 255, 255, 0.05);
+}
+
+.soft-card-dark h1,
+.soft-card-dark h2,
+.soft-card-dark h3,
+.soft-card-dark p,
+.soft-card-dark i {
+    color: var(--accent-text);
+}
+
+/* Fix buttons inside dark card */
+.soft-card-dark .soft-btn {
+    background-color: transparent;
+    box-shadow: none;
+    /* Remove default light shadows */
+    color: var(--accent-text);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.soft-card-dark .soft-btn:active {
+    background-color: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.soft-card-dark .soft-btn-primary {
+    background-color: var(--accent-text);
+    color: var(--accent-color);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+    /* Custom dark shadow */
+    border: none;
+}
+
+/* Add Device / Empty State Card */
+.soft-card-dashed {
+    background: transparent;
+    box-shadow: none;
+    border: 2px dashed rgba(153, 153, 153, 0.3);
+    /* muted text color approx */
+    border-radius: 40px;
+    /* Very rounded as per image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.soft-card-dashed:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-muted);
+}
+
+.soft-card-dashed .soft-btn {
+    /* Ensure the center button looks like the reference */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    color: var(--text-muted);
+    box-shadow: 6px 6px 12px rgba(174, 174, 192, 0.2), -6px -6px 12px rgba(255, 255, 255, 0.9);
+    /* soft raised */
+}/* Buttons */
+.soft-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-color);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    color: var(--text-muted);
+    font-weight: var(--font-weight-hold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: var(--spacing-sm);
+    min-width: 44px;
+    min-height: 44px;
+    border: var(--border-light);
+    /* Visibility without shadow */
+}
+
+.soft-btn:hover {
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    color: var(--text-main);
+}
+
+.soft-btn:active,
+.soft-btn.active {
+    box-shadow: var(--shadow-inset);
+    color: var(--text-main);
+}
+
+.soft-btn--icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    padding: 0;
+}
+
+.soft-btn--rounded {
+    border-radius: var(--radius-round);
+}
+
+/* Primary "Dark" Button */
+.soft-btn-primary {
+    background-color: var(--accent-color);
+    color: var(--accent-text);
+    box-shadow: none;
+    /* Remove default */
+    transition: all 0.2s ease;
+}
+
+.soft-btn-primary:hover {
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.1);
+}
+
+.soft-btn-primary:active {
+    background-color: #1a1a1a;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+}/* Form Elements & Inputs */
+
+/* Switch / Toggle */
+.soft-switch {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    background-color: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-inset);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: all 0.3s ease;
+}
+
+.soft-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--text-muted);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.soft-switch:checked::after {
+    left: 22px;
+    background-color: var(--accent-color);
+}
+
+/* Slider / Range (Thick Neumorphic Style) */
+.soft-slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 48px;
+    border-radius: 24px;
+    background-color: var(--bg-color);
+    box-shadow: var(--shadow-inset);
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    margin-top: 10px;
+    margin-bottom: 24px;
+    /* Space for labels */
+    /* Fill Logic */
+    background-image: linear-gradient(to right, var(--accent-color) 0%, var(--accent-color) var(--percent, 0%), transparent var(--percent, 0%), transparent 100%);
+    background-repeat: no-repeat;
+    /* Make sure gradient respects border radius - might need overflow hidden if not consistent, but wrapper has radius */
+    overflow: hidden;
+}
+
+/* We need inner shadow ON TOP of the gradient, so we might need a pseudo element or box-shadow overlay */
+/* Actually, `box-shadow: inset` renders over background-image. So standard inset shadow works! */
+
+.soft-slider-labels {
+    position: absolute;
+    bottom: -24px;
+    /* Move below */
+    width: 100%;
+    padding: 0 10px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    z-index: 10;
+    left: 0;
+}
+
+.soft-range {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    outline: none;
+    margin: 0;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* Range Thumb */
+.soft-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    box-shadow: 2px 2px 6px rgba(174, 174, 192, 0.4), -2px -2px 6px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 0;
+    position: relative;
+    z-index: 3;
+    /* Inner dimple on thumb */
+    background-image: radial-gradient(circle at center, transparent 30%, transparent 31%), radial-gradient(circle at center, var(--bg-color) 0%, var(--bg-color) 100%);
+}
+
+.soft-range::-webkit-slider-thumb::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    /* box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1), inset -1px -1px 2px rgba(255,255,255,0.5); */
+    /* subtle detail */
+}
+
+/* Dial (Knob) */
+.soft-dial-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Outer raised ring */
+    background: var(--bg-color);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    transition: box-shadow 0.3s ease;
+}
+
+.soft-dial-container:hover {
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+.soft-dial-track {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    /* Inner sunken track */
+    background: var(--bg-color);
+    box-shadow: var(--shadow-inset);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Conic Gradient for Fill */
+    /* We rotate -180deg so it starts from bottom or top? usually standard is from top (0deg). 
+       Let's assume 0deg is top. We want it to fill clockwise. */
+    background-image: conic-gradient(var(--accent-color) var(--deg, 0deg), transparent var(--deg, 0deg));
+    /* We need to mask the center so it looks like a ring */
+    /* Actually the inner knob covers it, but the corners might be sharp. 
+       Border radius 50% handles the outer shape. */
+}
+
+.soft-dial-center {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* Center raised knob */
+    background: var(--bg-color);
+    box-shadow: 4px 4px 10px rgba(174, 174, 192, 0.3), -4px -4px 10px rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: var(--text-main);
+    z-index: 2;
+    position: relative;
+    /* Ensure above background */
+}
+
+.soft-dial-ticks-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.4;
+    z-index: 1;
+    /* Above background/gradient */
+}
+
+.soft-dial-indicator-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 50%;
+    /* Radius length */
+    background: transparent;
+    transform-origin: top center;
+    /* Spin around center */
+    transform: translate(-50%, 0) rotate(var(--deg, 0deg));
+    /* Rotate based on value */
+    pointer-events: none;
+    z-index: 3;
+}
+
+.soft-dial-indicator-line::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    /* Offset from edge */
+    left: -1px;
+    width: 4px;
+    height: 12px;
+    background-color: var(--accent-color);
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* Inputs, Selects, Textareas */
+.soft-input-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.soft-label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+    margin-left: 10px;
+}
+
+.soft-input,
+.soft-select,
+.soft-textarea {
+    width: 100%;
+    background-color: var(--bg-color);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text-main);
+    box-shadow: var(--shadow-inset);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.soft-input:focus,
+.soft-select:focus,
+.soft-textarea:focus {
+    box-shadow: inset 2px 2px 4px rgba(174, 174, 192, 0.4), inset -2px -2px 4px rgba(255, 255, 255, 1);
+}
+
+.soft-textarea {
+    resize: vertical;
+    min-height: 100px;
+}/* Modal Component */
+.soft-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Dimmed backdrop */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.soft-modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.soft-modal {
+    background-color: var(--bg-color);
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.soft-modal-overlay.open .soft-modal {
+    transform: translateY(0);
+}
+
+.soft-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.soft-modal-body {
+    margin-bottom: var(--spacing-md);
+}
+
+.soft-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+}

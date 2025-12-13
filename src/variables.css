@@ -1,0 +1,42 @@
+:root {
+  /* Colors */
+  --bg-color: #EBE7E0;
+  --text-main: #4A4A4A;
+  --text-muted: #999999;
+  --accent-color: #2A2A2A;
+  --accent-text: #FFFFFF;
+
+  /* Shadows - The Heart of Neumorphism */
+  /* Shadows - The Heart of Neumorphism */
+  /* Configurable Intensity (Default: Low/Subtle) */
+  --shadow-opacity-light: 0.8;
+  --shadow-opacity-dark: 0.1;
+  /* Reduced to match shadow-sm style */
+
+  /* Light source top-left */
+  --shadow-light: -6px -6px 12px rgba(255, 255, 255, var(--shadow-opacity-light));
+  --shadow-dark: 6px 6px 12px rgba(174, 174, 192, var(--shadow-opacity-dark));
+  --shadow-inset: inset 4px 4px 8px rgba(174, 174, 192, var(--shadow-opacity-dark)), inset -4px -4px 8px rgba(255, 255, 255, var(--shadow-opacity-light));
+
+  /* Borders */
+  --border-light: 1px solid rgba(255, 255, 255, 0.4);
+  /* Increased visibility since shadows are gone */
+
+  /* Spacing & Sizing */
+  --radius-xl: 32px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-round: 50%;
+
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+
+  /* Typography */
+  --font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+}
