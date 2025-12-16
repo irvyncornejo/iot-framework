@@ -281,18 +281,68 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        // --- 9. Color Picker Logic ---
+        const swatches = document.querySelectorAll('.soft-color-swatch');
+        swatches.forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                // Remove active from all
+                swatches.forEach(s => s.classList.remove('active'));
+                // Add to clicked
+                swatch.classList.add('active');
+
+                // Trigger the radio input inside (redundant if label, but ensures safety)
+                const input = swatch.querySelector('input');
+                if (input) input.checked = true;
+            });
+        });
+
         // Handle Form Submit
         if (createBtn) {
             createBtn.addEventListener('submit', (e) => {
                 e.preventDefault();
                 // Gather data
-                const name = document.getElementById('deviceName').value;
+                const name = document.getElementById('deviceName').value || 'New Device';
                 const type = document.getElementById('deviceType').value;
+                const modal = document.getElementById('addDeviceModal');
+
+                // Get Color Class
+                const colorInput = document.querySelector('input[name="card-color"]:checked');
+                const colorClass = colorInput ? colorInput.value : '';
 
                 if (name) {
-                    alert(`Created new device: ${name} (${type})`);
-                    modal.classList.remove('open');
-                    // Reset
+                    // Create Card
+                    const grid = document.getElementById('devices-grid');
+                    const newCard = document.createElement('div');
+                    newCard.className = 'iot-card'; // Note: check if iot-card-sm exists in this version, using standard iot-card
+
+                    if (colorClass) {
+                        newCard.classList.add(colorClass);
+                    }
+
+                    // Map Type to Icon/Emoji (Simple mapping for demo)
+                    let iconEmoji = '🔌';
+                    if (type === 'light') iconEmoji = '💡';
+                    if (type === 'thermostat') iconEmoji = '❄️';
+                    if (type === 'tv') iconEmoji = '📺';
+                    if (type === 'lock') iconEmoji = '🔒';
+                    if (type === 'fan') iconEmoji = '🌪';
+
+                    newCard.innerHTML = `
+                        <div class="iot-flex iot-justify-between iot-mb-md">
+                            <span style="font-size: 24px;">${iconEmoji}</span>
+                        </div>
+                        <h3 class="iot-mb-sm">${name}</h3>
+                        <p class="iot-text-secondary iot-mb-md">Just Added</p>
+                        <div class="iot-switch">
+                            <input type="checkbox">
+                            <span class="iot-slider-toggle"></span>
+                        </div>
+                    `;
+
+                    grid.appendChild(newCard);
+
+                    // Close & Reset
+                    if (modal) modal.classList.remove('open');
                     createBtn.reset();
                 }
             });

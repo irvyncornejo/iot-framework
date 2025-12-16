@@ -103,3 +103,44 @@
 .iot-btn-text:hover {
     color: var(--text-primary);
 }
+
+/* Color Picker Swatches */
+.soft-color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    border: 2px solid transparent;
+    /* Prepare for selection border */
+}
+
+.soft-color-swatch input {
+    display: none;
+}
+
+.soft-color-swatch:hover {
+    transform: scale(1.1);
+}
+
+/* Active/Selected State */
+.soft-color-swatch.active {
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Checkmark */
+.soft-color-swatch.active::after {
+    content: '✓';
+    color: var(--text-main);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: bold;
+}

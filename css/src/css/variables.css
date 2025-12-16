@@ -8,8 +8,14 @@
     --accent-orange: #FFAB70;
     --danger: #FF6B6B;
     --success: #4ADB96;
+    /* Pastel Palette */
+    --color-pastel-blue: #E3F2FD;
+    --color-pastel-green: #E8F5E9;
+    --color-pastel-yellow: #FFFDE7;
+    --color-pastel-red: #FFEBEE;
+    --color-pastel-purple: #F3E5F5;
 
-    /* Neumorphism Shadows */
+    /* Shadows - The Heart of Neumorphism */
     /* Light Mode */
     --shadow-light-x: 6px;
     --shadow-light-y: 6px;

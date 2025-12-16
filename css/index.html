@@ -38,7 +38,7 @@
             </div>
 
             <!-- Dashboard Grid -->
-            <div class="iot-grid iot-grid-2">
+            <div class="iot-grid iot-grid-2" id="devices-grid">
 
                 <!-- Living Room Card (Active) -->
                 <div class="iot-card iot-card--active">
@@ -62,8 +62,8 @@
                 </div>
 
                 <!-- Kitchen Card -->
-                <div class="iot-card">
-                    <div class="iot-flex iot-justify-between iot-mb-md">
+                <div class="iot-card bg-pastel-blue">
+                    <div class="iot-flex iot-justify-between iot-mb-md bg-pastel-blue">
                         <span style="font-size: 24px;">🍔</span>
                     </div>
                     <h3 class="iot-mb-sm">Kitchen</h3>
@@ -75,7 +75,7 @@
                 </div>
 
                 <!-- Bath Room Card -->
-                <div class="iot-card">
+                <div class="iot-card bg-pastel-green">
                     <div class="iot-flex iot-justify-between iot-mb-md">
                         <span style="font-size: 24px;">🛁</span>
                     </div>
@@ -88,7 +88,7 @@
                 </div>
 
                 <!-- Dining Room Card -->
-                <div class="iot-card">
+                <div class="iot-card bg-pastel-yellow">
                     <div class="iot-flex iot-justify-between iot-mb-md">
                         <span style="font-size: 24px;">🍝</span>
                     </div>
@@ -280,6 +280,31 @@
                 <div class="iot-form-group">
                     <label for="deviceDesc">Description</label>
                     <input type="text" id="deviceDesc" class="iot-input" placeholder="e.g. Bedroom Master">
+                </div>
+
+                <div class="iot-form-group">
+                    <label class="soft-label">Card Color</label>
+                    <div class="d-flex gap-sm" id="color-picker-container" style="display: flex; gap: 8px;">
+                        <!-- Pastel Swatches -->
+                        <label class="soft-color-swatch bg-default active" title="Default">
+                            <input type="radio" name="card-color" value="" checked>
+                        </label>
+                        <label class="soft-color-swatch bg-pastel-blue" title="Pastel Blue">
+                            <input type="radio" name="card-color" value="bg-pastel-blue">
+                        </label>
+                        <label class="soft-color-swatch bg-pastel-green" title="Pastel Green">
+                            <input type="radio" name="card-color" value="bg-pastel-green">
+                        </label>
+                        <label class="soft-color-swatch bg-pastel-yellow" title="Pastel Yellow">
+                            <input type="radio" name="card-color" value="bg-pastel-yellow">
+                        </label>
+                        <label class="soft-color-swatch bg-pastel-red" title="Pastel Red">
+                            <input type="radio" name="card-color" value="bg-pastel-red">
+                        </label>
+                        <label class="soft-color-swatch bg-pastel-purple" title="Pastel Purple">
+                            <input type="radio" name="card-color" value="bg-pastel-purple">
+                        </label>
+                    </div>
                 </div>
 
                 <div class="iot-form-group">

@@ -1,103 +1,77 @@
 # IoT Dashboard CSS Framework
 
-A modern, lightweight, and responsive CSS framework designed for building beautiful IoT dashboards with a **Neumorphic (Soft UI)** aesthetic.
+A modern, Neumorphic (Soft UI) CSS framework designed for building beautiful IoT dashboards and controller interfaces. Mobile-first, lightweight, and customizable.
 
-![IoT Dashboard Demo](./demo-preview.png)
-*(Note: Replace with actual screenshot)*
+## 🌈 New Feature: Pastel Color Themes
+You can now apply soft pastel backrounds to your cards.
+
+**Colors Available:**
+- `bg-pastel-blue` (#E3F2FD)
+- `bg-pastel-green` (#E8F5E9)
+- `bg-pastel-yellow` (#FFFDE7)
+- `bg-pastel-red` (#FFEBEE)
+- `bg-pastel-purple` (#F3E5F5)
+
+**Usage:**
+Add the class to any `.iot-card` logic:
+```html
+<div class="iot-card bg-pastel-blue">
+    <h3>Cool Blue Card</h3>
+</div>
+```
+
+**Selection UI:**
+The "Add Device" modal includes a fully functional color picker. Clicking a color applies an active state with checkmark validation.
 
 ## 🚀 Features
 
--   **Neumorphic Design System**: Soft shadows, rounded corners, and a clean color palette (`variables.css`).
--   **Fully Responsive**:
-    -   **Mobile**: Smooth stacked layout.
-    -   **Tablet**: Floating "Device Frame" container.
-    -   **Desktop**: Full-width dashboard with Sidebar logic.
--   **Advanced Components**:
-    -   **Smart Dials**: Thermostat and RGB Lamp controls.
-    -   **Arc Sliders**: Interactive brightness visualization.
-    -   **Cards**: Standard, Active, and Mode Selection variants.
-    -   **Animations**: Ripple and orbit effects.
--   **Interactive**: Vanilla JavaScript (`main.js`) handles all logic without external framework dependencies.
+*   **Neumorphic Aesthetics**: Soft shadows, rounded corners, and subtle gradients.
+*   **Mobile-First Grid**: Responsive using CSS Grid and Flexbox.
+*   **IoT Components**:
+    *   **Thermostat Dial**: Circular control for temperature.
+    *   **RGB Lamp**: Interactive color picker dial.
+    *   **Smart Light Slider**: Arc-based brightness control.
+    *   **Mode Selector**: Card-based radio toggles.
+*   **Interactivity**:
+    *   Draggable sliders (Touch & Mouse support).
+    *   Clickable toggle switches.
+    *   Animated ripple effects for device discovery.
+    *   **New**: Modal for creating devices with generic form fields.
 
 ## 📂 Project Structure
 
 ```bash
-.
-├── index.html          # Demo Dashboard (Live Preview)
-├── README.md           # Documentation
-└── src
-    ├── css
-    │   ├── iot.css     # Main entry point (Imports all modules)
-    │   ├── variables.css # Design tokens
-    │   ├── layout.css  # Grid & Responsive logic
-    │   └── components  # Individual component styles
-    │       ├── button.css
-    │       ├── card.css
-    │       ├── dial.css
-    │       ├── nav.css
-    │       └── ...
-    └── js
-        └── main.js     # Interaction logic
+css/
+├── src/
+│   ├── css/
+│   │   ├── components/
+│   │   │   ├── button.css
+│   │   │   ├── card.css      # Card styles + modifiers
+│   │   │   ├── control.css   # Switches & Sliders
+│   │   │   ├── dial.css      # Circular components
+│   │   │   ├── modal.css     # New Device Modal
+│   │   │   └── ...
+│   │   ├── layout.css        # Grid & Pastel Utilities
+│   │   ├── variables.css     # Colors & Tokens
+│   │   └── iot.css           # Main bundle
+│   └── js/
+│       └── main.js           # All interaction logic
+├── index.html                # Demo Dashboard
+└── README.md
 ```
 
 ## 🛠 Usage
 
-1.  **Link the CSS**:
-    Add `iot.css` to your `<head>`:
+1.  **Link CSS**:
     ```html
     <link rel="stylesheet" href="src/css/iot.css">
     ```
 
-2.  **Add Structure**:
-    Wrap your content in the responsive container:
-    ```html
-    <body>
-        <div class="iot-container">
-            <nav class="iot-nav">...</nav>
-            <main class="iot-main-content">
-                <!-- Dashboard Content -->
-            </main>
-        </div>
-    </body>
-    ```
+2.  **HTML Structure**:
+    Use the `iot-container` class to wrap your app.
 
-3.  **Use Components**:
-    Example of a basic card:
-    ```html
-    <div class="iot-card">
-        <h3>Living Room</h3>
-        <p class="iot-text-secondary">Connected</p>
-    </div>
-    ```
+3.  **Components**:
+    See `index.html` for full examples of all components in action.
 
-4.  **Enable Interactivity**:
-    Include `main.js` at the end of your `<body>`:
-    ```html
-    <script src="src/js/main.js"></script>
-    ```
-
-## 🧩 Components Guide
-
-### Thermostat Dial (`.iot-dial`)
-A circular control for temperature.
--   **Usage**: See `dial.css` and `index.html` demo.
--   **Interaction**: Click to toggle between warm/cool states (Demo logic).
-
-### RGB Lamp (`.iot-dial--rgb`)
-A full-spectrum color picker.
--   **Usage**: Add `.iot-dial--rgb` class.
--   **Interaction**: Click the center to toggle ON/OFF. Click the ring to pick a color.
-
-### Brightness Arc (`.iot-arc-slider`)
-Interactive SVG slider.
--   **Interaction**: Drag horizontally across the component to adjust brightness percentage.
-
-## 📱 Responsive Breakpoints
-
--   **SM (< 768px)**: Mobile View.
--   **MD (768px - 1200px)**: Tablet "Frame" View.
--   **XL (> 1200px)**: Desktop Sidebar View.
-
-## 📄 License
-
-Open Source. Use freely for your IoT projects.
+## 📜 License
+MIT

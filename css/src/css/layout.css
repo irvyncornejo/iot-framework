@@ -112,6 +112,35 @@ body {
     .iot-grid-2 {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .lg\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Background Colors */
+.bg-pastel-blue {
+    background-color: var(--color-pastel-blue);
+}
+
+.bg-pastel-green {
+    background-color: var(--color-pastel-green);
+}
+
+.bg-pastel-yellow {
+    background-color: var(--color-pastel-yellow);
+}
+
+.bg-pastel-red {
+    background-color: var(--color-pastel-red);
+}
+
+.bg-pastel-purple {
+    background-color: var(--color-pastel-purple);
+}
+
+.bg-default {
+    background-color: var(--bg-color);
 }
 
 @media (min-width: 1200px) {
