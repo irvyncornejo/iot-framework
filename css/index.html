@@ -24,13 +24,6 @@
                         Emon 👋</h1>
                     <p class="iot-text-secondary">Welcome to uisharks home.</p>
                 </div>
-                <button class="iot-btn-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </button>
             </header>
 
             <!-- Room Section -->
@@ -39,7 +32,7 @@
                     <h2 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);">Living Room</h2>
                     <span class="iot-text-secondary" style="font-size: var(--font-size-sm);">6 devices connected</span>
                 </div>
-                <button class="iot-btn-rect" style="color: var(--accent-success); font-size: 0.9rem;">
+                <button class="iot-btn-rect btn-add-device" style="color: var(--accent-success); font-size: 0.9rem;">
                     Add +
                 </button>
             </div>
@@ -213,6 +206,14 @@
                         <span class="iot-slider-toggle"></span>
                     </div>
                 </div>
+                <div class="iot-card iot-card--sm" style="min-width: 140px;">
+                    <span style="font-size: 2rem;">❄️</span>
+                    <p>Cooler</p>
+                    <div class="iot-switch" style="transform: scale(0.8); transform-origin: left center;">
+                        <input type="checkbox">
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
             </div>
 
             <!-- Connecting Animation Page Link/Demo -->
@@ -260,6 +261,56 @@
             </div>
         </nav>
 
+    </div>
+
+    <!-- Create Device Modal -->
+    <div class="iot-modal" id="addDeviceModal">
+        <div class="iot-modal-content">
+            <div class="iot-modal-header">
+                <h2>Add New Device</h2>
+                <p class="iot-text-secondary">Connect a new smart device</p>
+            </div>
+
+            <form id="addDeviceForm">
+                <div class="iot-form-group">
+                    <label for="deviceName">Device Name</label>
+                    <input type="text" id="deviceName" class="iot-input" placeholder="e.g. Bedside Lamp">
+                </div>
+
+                <div class="iot-form-group">
+                    <label for="deviceDesc">Description</label>
+                    <input type="text" id="deviceDesc" class="iot-input" placeholder="e.g. Bedroom Master">
+                </div>
+
+                <div class="iot-form-group">
+                    <label for="deviceType">Device Type</label>
+                    <select id="deviceType" class="iot-select">
+                        <option value="light">💡 Light</option>
+                        <option value="thermostat">❄️ Thermostat</option>
+                        <option value="tv">📺 TV</option>
+                        <option value="lock">🔒 Lock</option>
+                        <option value="fan">🌪 Fan</option>
+                    </select>
+                </div>
+
+                <div class="iot-form-group">
+                    <label for="devicePin">Pin Number</label>
+                    <select id="devicePin" class="iot-select">
+                        <option value="1">GPIO 1</option>
+                        <option value="2">GPIO 2</option>
+                        <option value="3">GPIO 3</option>
+                        <option value="4">GPIO 4</option>
+                        <option value="5">GPIO 5</option>
+                    </select>
+                </div>
+
+                <div class="iot-modal-actions">
+                    <button type="button" class="iot-btn-text btn-cancel">Cancel</button>
+                    <button type="submit" class="iot-btn-rect"
+                        style="background-color: var(--accent-blue); color: white;">Create Device</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script src="src/js/main.js"></script>

@@ -255,4 +255,48 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- 8. Add Device Modal Logic ---
+    const addBtn = document.querySelector('.btn-add-device');
+    const modal = document.getElementById('addDeviceModal');
+    const cancelBtn = document.querySelector('.btn-cancel');
+    const createBtn = document.querySelector('#addDeviceForm'); // Form submission
+
+    if (addBtn && modal) {
+        // Open
+        addBtn.addEventListener('click', () => {
+            modal.classList.add('open');
+        });
+
+        // Close on Cancel
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                modal.classList.remove('open');
+            });
+        }
+
+        // Close on Background Click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+            }
+        });
+
+        // Handle Form Submit
+        if (createBtn) {
+            createBtn.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Gather data
+                const name = document.getElementById('deviceName').value;
+                const type = document.getElementById('deviceType').value;
+
+                if (name) {
+                    alert(`Created new device: ${name} (${type})`);
+                    modal.classList.remove('open');
+                    // Reset
+                    createBtn.reset();
+                }
+            });
+        }
+    }
+
 });

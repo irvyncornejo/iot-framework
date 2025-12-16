@@ -1,0 +1,105 @@
+/* Modal Component */
+.iot-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(235, 238, 242, 0.6);
+    /* Semi-transparent base color */
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.iot-modal.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.iot-modal-content {
+    width: 90%;
+    max-width: 400px;
+    background-color: var(--bg-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neumorphic-out);
+    padding: var(--space-xl);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.iot-modal.open .iot-modal-content {
+    transform: scale(1);
+}
+
+.iot-modal-header {
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.iot-modal-header h2 {
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.iot-form-group {
+    margin-bottom: var(--space-md);
+}
+
+.iot-form-group label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Neumorphic Input Styles */
+.iot-input,
+.iot-select {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    border: none;
+    background-color: var(--bg-color);
+    box-shadow: var(--neumorphic-in);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    outline: none;
+    transition: var(--transition-base);
+    box-sizing: border-box;
+    /* Ensure padding doesn't affect width */
+}
+
+.iot-input:focus,
+.iot-select:focus {
+    box-shadow: var(--neumorphic-in), 0 0 0 2px var(--accent-blue);
+}
+
+.iot-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+/* Specific button overrides for modal if needed */
+.iot-btn-text {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    padding: var(--space-sm) var(--space-md);
+}
+
+.iot-btn-text:hover {
+    color: var(--text-primary);
+}
