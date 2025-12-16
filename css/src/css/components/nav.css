@@ -1,0 +1,67 @@
+/* IoT Navigation */
+
+/* Base: Bottom Mobile Nav */
+.iot-nav {
+    position: sticky;
+    bottom: var(--space-md);
+    left: 0;
+    right: 0;
+    margin-top: auto;
+    background-color: var(--bg-color);
+    padding: var(--space-sm) var(--space-lg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neumorphic-out);
+    z-index: 100;
+}
+
+.iot-nav-item {
+    color: var(--text-secondary);
+    padding: 10px;
+    border-radius: 50%;
+    transition: var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.iot-nav-item.active {
+    color: white;
+    background-color: var(--accent-purple);
+    box-shadow: var(--neumorphic-in);
+    transform: translateY(-5px);
+}
+
+/* Desktop: Side Navigation */
+@media (min-width: 1200px) {
+    .iot-nav {
+        grid-area: sidebar;
+        position: sticky;
+        top: var(--space-xl);
+        bottom: auto;
+        width: 100%;
+        height: auto;
+        /* Fit content or full height */
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: var(--space-xl);
+        padding: var(--space-xl) var(--space-md);
+        margin-top: 0;
+    }
+
+    .iot-nav-item {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        /* Smoother square */
+    }
+
+    .iot-nav-item.active {
+        transform: none;
+        /* No pop up on sidebar */
+        box-shadow: inset 3px 3px 6px rgba(0, 0, 0, 0.2), inset -3px -3px 6px rgba(255, 255, 255, 0.2);
+    }
+}

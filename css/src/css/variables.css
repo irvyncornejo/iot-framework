@@ -1,0 +1,64 @@
+:root {
+    /* Colors */
+    --bg-color: #EBEEF2;
+    --text-primary: #38404B;
+    --text-secondary: #8A92A6;
+    --accent-blue: #6A8DFF;
+    --accent-purple: #8A70D6;
+    --accent-orange: #FFAB70;
+    --danger: #FF6B6B;
+    --success: #4ADB96;
+
+    /* Neumorphism Shadows */
+    /* Light Mode */
+    --shadow-light-x: 6px;
+    --shadow-light-y: 6px;
+    --shadow-blur: 12px;
+    --shadow-color-dark: #c8d0e7;
+    /* Slightly blue-tinted grey for cleaner look */
+    --shadow-color-light: #ffffff;
+
+    --neumorphic-out:
+        var(--shadow-light-x) var(--shadow-light-y) var(--shadow-blur) var(--shadow-color-dark),
+        calc(var(--shadow-light-x) * -1) calc(var(--shadow-light-y) * -1) var(--shadow-blur) var(--shadow-color-light);
+
+    --neumorphic-in:
+        inset var(--shadow-light-x) var(--shadow-light-y) var(--shadow-blur) var(--shadow-color-dark),
+        inset calc(var(--shadow-light-x) * -1) calc(var(--shadow-light-y) * -1) var(--shadow-blur) var(--shadow-color-light);
+
+    --neumorphic-out-sm:
+        3px 3px 6px var(--shadow-color-dark),
+        -3px -3px 6px var(--shadow-color-light);
+
+    /* Border Radius */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 30px;
+    --radius-circle: 50%;
+
+    /* Typography */
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-size-base: 16px;
+    --font-size-sm: 0.875rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 600;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+}
+
+/* Dark Mode Support (Future proofing/Optional) */
+@media (prefers-color-scheme: dark) {
+    /* Future implementation can override vars here */
+}

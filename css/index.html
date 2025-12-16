@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Dashboard Demo</title>
+    <!-- Importing the Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Importing Framework -->
+    <link rel="stylesheet" href="src/css/iot.css">
+</head>
+
+<body>
+
+    <div class="iot-container">
+        <main class="iot-main-content">
+            <!-- Header -->
+            <header class="iot-flex iot-justify-between iot-align-center iot-mb-lg">
+                <div>
+                    <h1
+                        style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); margin-bottom: 4px;">
+                        Hi
+                        Emon 👋</h1>
+                    <p class="iot-text-secondary">Welcome to uisharks home.</p>
+                </div>
+                <button class="iot-btn-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </header>
+
+            <!-- Room Section -->
+            <div class="iot-flex iot-justify-between iot-align-center iot-mb-md">
+                <div>
+                    <h2 style="font-size: var(--font-size-lg); font-weight: var(--font-weight-bold);">Living Room</h2>
+                    <span class="iot-text-secondary" style="font-size: var(--font-size-sm);">6 devices connected</span>
+                </div>
+                <button class="iot-btn-rect" style="color: var(--accent-success); font-size: 0.9rem;">
+                    Add +
+                </button>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="iot-grid iot-grid-2">
+
+                <!-- Living Room Card (Active) -->
+                <div class="iot-card iot-card--active">
+                    <div class="iot-flex iot-justify-between iot-mb-md">
+                        <!-- Icon placeholder -->
+                        <div style="background: rgba(255,255,255,0.2); padding: 8px; border-radius: 50%;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="white"
+                                stroke-width="2">
+                                <path d="M20 9v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9" />
+                                <path d="M9 22V12h6v10M2 10.6L12 2l10 8.6" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="iot-mb-sm">Living Room</h3>
+                    <p class="iot-text-secondary iot-mb-md">6 devices</p>
+                    <!-- Switch -->
+                    <div class="iot-switch">
+                        <input type="checkbox" checked>
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+
+                <!-- Kitchen Card -->
+                <div class="iot-card">
+                    <div class="iot-flex iot-justify-between iot-mb-md">
+                        <span style="font-size: 24px;">🍔</span>
+                    </div>
+                    <h3 class="iot-mb-sm">Kitchen</h3>
+                    <p class="iot-text-secondary iot-mb-md">5 devices</p>
+                    <div class="iot-switch">
+                        <input type="checkbox">
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+
+                <!-- Bath Room Card -->
+                <div class="iot-card">
+                    <div class="iot-flex iot-justify-between iot-mb-md">
+                        <span style="font-size: 24px;">🛁</span>
+                    </div>
+                    <h3 class="iot-mb-sm">Bath Room</h3>
+                    <p class="iot-text-secondary iot-mb-md">8 devices</p>
+                    <div class="iot-switch">
+                        <input type="checkbox">
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+
+                <!-- Dining Room Card -->
+                <div class="iot-card">
+                    <div class="iot-flex iot-justify-between iot-mb-md">
+                        <span style="font-size: 24px;">🍝</span>
+                    </div>
+                    <h3 class="iot-mb-sm">Dining Room</h3>
+                    <p class="iot-text-secondary iot-mb-md">7 devices</p>
+                    <div class="iot-switch">
+                        <input type="checkbox" checked>
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="iot-mb-lg"></div>
+            <div class="iot-mb-lg"></div>
+
+            <!-- Smart Light Slider Section Demo -->
+            <div class="iot-card iot-mb-lg">
+                <div class="iot-flex iot-justify-between iot-align-center iot-mb-md">
+                    <h3>Smart Light</h3>
+                    <div class="iot-switch">
+                        <input type="checkbox" checked>
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+                <!-- Arc Slider Demo -->
+                <div class="iot-arc-slider">
+                    <svg class="iot-arc-svg" viewBox="0 0 100 50">
+                        <path d="M 10 50 A 40 40 0 0 1 90 50" class="iot-arc-bg" />
+                        <path d="M 10 50 A 40 40 0 0 1 90 50" class="iot-arc-fill" />
+                    </svg>
+                </div>
+
+                <div class="iot-flex iot-justify-between iot-align-center iot-percentage-display">
+                    <div class="iot-text-center" style="width: 100%">
+                        <h2 style="font-size: 2.5rem; color: var(--text-primary)">56%</h2>
+                        <p class="iot-text-secondary">Brightness</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thermostat Section -->
+            <div class="iot-mb-lg">
+                <h3 class="iot-mb-md">Living Room Temp</h3>
+                <div class="iot-dial-container">
+                    <div class="iot-dial">
+                        <!-- Scale ticks ring -->
+                        <div class="iot-dial-ticks"></div>
+                        <!-- Colored Track -->
+                        <div class="iot-dial-track"></div>
+                        <!-- Center Info -->
+                        <div class="iot-dial-center">
+                            <h2 style="font-size: 3rem; line-height: 1;">24°</h2>
+                            <span class="iot-text-secondary">Perfect Temp</span>
+                        </div>
+                    </div>
+                    <!-- Thumb control -->
+                    <div class="iot-dial-thumb"></div>
+                </div>
+            </div>
+
+            <!-- RGB Lamp Section (New) -->
+            <div class="iot-mb-lg">
+                <h3 class="iot-mb-md">RGB Color Lamp</h3>
+                <div class="iot-dial-container iot-dial--rgb-container"> <!-- Reuse container style -->
+                    <div class="iot-dial iot-dial--rgb"> <!-- Add RGB modifier -->
+                        <!-- Scale ticks ring -->
+                        <div class="iot-dial-ticks"></div>
+                        <!-- Rainbow Track -->
+                        <div class="iot-dial-track"></div>
+                        <!-- Center Info -->
+                        <div class="iot-dial-center">
+                            <h2 style="font-size: 3rem; line-height: 1;">OFF</h2>
+                            <span class="iot-text-secondary">Tap to Color</span>
+                        </div>
+                    </div>
+                    <!-- Thumb control -->
+                    <div class="iot-dial-thumb" style="transform: rotate(0deg);"></div>
+                </div>
+            </div>
+
+
+            <!-- Mode Selection -->
+            <div class="iot-grid-compact iot-mb-lg">
+                <div class="iot-card-select iot-card-select--blue active">
+                    <span class="iot-card-select-icon">❄️</span>
+                    <span>Cool</span>
+                </div>
+                <div class="iot-card-select iot-card-select--green">
+                    <span class="iot-card-select-icon">🌫️</span>
+                    <span>Dry</span>
+                </div>
+                <div class="iot-card-select iot-card-select--orange">
+                    <span class="iot-card-select-icon">☀️</span>
+                    <span>Heat</span>
+                </div>
+            </div>
+
+            <!-- Devices Horizontal Scroll -->
+            <h3 class="iot-mb-sm">Available Devices</h3>
+            <div class="iot-scroll-x iot-mb-lg">
+                <div class="iot-card iot-card--sm" style="min-width: 140px;">
+                    <span style="font-size: 2rem;">💡</span>
+                    <p>Smart Light</p>
+                    <div class="iot-switch" style="transform: scale(0.8); transform-origin: left center;">
+                        <input type="checkbox" checked>
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+                <div class="iot-card iot-card--sm" style="min-width: 140px;">
+                    <span style="font-size: 2rem;">❄️</span>
+                    <p>Cooler</p>
+                    <div class="iot-switch" style="transform: scale(0.8); transform-origin: left center;">
+                        <input type="checkbox">
+                        <span class="iot-slider-toggle"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connecting Animation Page Link/Demo -->
+            <div class="iot-card iot-mb-xl iot-align-center" style="height: 300px; overflow: hidden;">
+                <p class="iot-text-secondary iot-mb-md">Searching for devices...</p>
+                <div class="iot-ripple-container">
+                    <div class="iot-ripple"></div>
+                    <div class="iot-ripple"></div>
+                    <div class="iot-ripple"></div>
+                    <!-- Central Avatar/Icon -->
+                    <div
+                        style="z-index: 10; width: 60px; height: 60px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--neumorphic-out);">
+                        😎
+                    </div>
+                    <!-- Orbiting items -->
+                    <div class="iot-orbit">
+                        <div class="iot-orbit-item">💡</div>
+                        <div class="iot-orbit-item">📺</div>
+                        <div class="iot-orbit-item">⚙️</div>
+                    </div>
+                </div>
+                <h3 style="margin-top: 200px; position: absolute;">36%</h3>
+            </div>
+        </main>
+
+
+        <!-- Bottom Navigation -->
+        <nav class="iot-nav">
+            <div class="iot-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+            </div>
+            <div class="iot-nav-item active">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </div>
+            <div class="iot-nav-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+        </nav>
+
+    </div>
+
+    <script src="src/js/main.js"></script>
+</body>
+
+</html>

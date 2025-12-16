@@ -1,0 +1,67 @@
+/* IoT Layout Extras */
+
+/* Horizontal Scroll List */
+.iot-scroll-x {
+    display: flex;
+    overflow-x: auto;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    /* Add padding all around for shadows */
+    /* padding-bottom was not enough for top/side shadows */
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.iot-scroll-x::-webkit-scrollbar {
+    display: none;
+}
+
+/* Mode Selection Card (Cool, Dry, Heat) */
+.iot-card-select {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-color);
+    box-shadow: var(--neumorphic-out);
+    cursor: pointer;
+    transition: var(--transition-base);
+    border: 2px solid transparent;
+}
+
+.iot-card-select:hover {
+    transform: translateY(-2px);
+}
+
+.iot-card-select.active {
+    border-color: var(--accent-blue);
+    /* Or background tint */
+    box-shadow: var(--neumorphic-in);
+}
+
+.iot-card-select--blue {
+    color: var(--accent-blue);
+}
+
+.iot-card-select--green {
+    color: var(--success);
+}
+
+.iot-card-select--orange {
+    color: var(--accent-orange);
+}
+
+.iot-card-select-icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+}
+
+/* Compact Grid */
+.iot-grid-compact {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+}

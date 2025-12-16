@@ -1,0 +1,31 @@
+/* IoT Card Component */
+.iot-card {
+    background-color: var(--bg-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neumorphic-out);
+    padding: var(--space-lg);
+    position: relative;
+    transition: var(--transition-base);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.iot-card:hover {
+    transform: translateY(-2px);
+}
+
+.iot-card--active {
+    background-color: var(--accent-blue);
+    color: white;
+    box-shadow: var(--neumorphic-out-sm);
+}
+
+.iot-card--active .iot-text-secondary {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.iot-card--sm {
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+}

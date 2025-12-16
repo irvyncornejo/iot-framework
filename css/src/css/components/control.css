@@ -1,0 +1,108 @@
+/* IoT Controls */
+
+/* Switch (Toggle) */
+.iot-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    vertical-align: middle;
+}
+
+/* The checkbox input must cover the whole container to be clickable */
+.iot-switch input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 10;
+    cursor: pointer;
+    margin: 0;
+}
+
+.iot-slider-toggle {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-color);
+    box-shadow: var(--neumorphic-in);
+    border-radius: 34px;
+    transition: .4s;
+    pointer-events: none;
+    /* Let clicks pass through to the input */
+}
+
+.iot-slider-toggle:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--text-secondary);
+    border-radius: 50%;
+    transition: .4s;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+input:checked+.iot-slider-toggle {
+    background-color: var(--bg-color);
+}
+
+input:checked+.iot-slider-toggle:before {
+    transform: translateX(22px);
+    background-color: var(--accent-blue);
+    box-shadow: var(--neumorphic-out-sm);
+}
+
+
+/* Range Slider */
+.iot-range {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 10px;
+    background: var(--bg-color);
+    box-shadow: var(--neumorphic-in);
+    outline: none;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.iot-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    box-shadow: var(--neumorphic-out-sm);
+    border: 2px solid var(--bg-color);
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.1s;
+}
+
+.iot-range::-webkit-slider-thumb:hover {
+    background: var(--accent-blue);
+    transform: scale(1.1);
+}
+
+/* Circular Progress / Arc container logic */
+.iot-circular-progress {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    box-shadow: var(--neumorphic-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}

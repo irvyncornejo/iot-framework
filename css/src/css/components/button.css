@@ -1,0 +1,73 @@
+/* IoT Button Component */
+.iot-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: var(--font-weight-bold);
+    transition: all 0.2s ease;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    user-select: none;
+}
+
+/* Icon Button (Round) */
+.iot-btn-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    box-shadow: var(--neumorphic-out);
+    color: var(--text-secondary);
+}
+
+.iot-btn-icon:hover {
+    transform: translateY(-2px);
+    color: var(--text-primary);
+}
+
+.iot-btn-icon:active,
+.iot-btn-icon.active {
+    box-shadow: var(--neumorphic-in);
+    color: var(--accent-blue);
+    transform: translateY(0);
+}
+
+.iot-btn-icon--lg {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+}
+
+/* Rectangle Button */
+.iot-btn-rect {
+    padding: var(--space-sm) var(--space-lg);
+    background-color: var(--bg-color);
+    box-shadow: var(--neumorphic-out);
+}
+
+.iot-btn-rect:hover {
+    transform: translateY(-2px);
+}
+
+.iot-btn-rect:active {
+    box-shadow: var(--neumorphic-in);
+    transform: translateY(0);
+}
+
+/* Active State Variant */
+.iot-btn--primary {
+    background-color: var(--accent-blue);
+    color: white;
+    box-shadow: 4px 4px 10px rgba(106, 141, 255, 0.4);
+}
+
+.iot-btn--primary:hover {
+    box-shadow: 6px 6px 15px rgba(106, 141, 255, 0.5);
+    background-color: #5d80f0;
+}
+
+.iot-btn--primary:active {
+    /* Different pressed state for colored button, maybe simpler shadow */
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}

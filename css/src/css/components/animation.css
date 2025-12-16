@@ -1,0 +1,121 @@
+/* IoT Animations */
+
+/* Connecting Ripple Effect */
+.iot-ripple-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.iot-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow:
+        inset 10px 10px 20px rgba(174, 186, 199, 0.4),
+        inset -10px -10px 20px rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    animation: ripple 3s infinite linear;
+}
+
+.iot-ripple:nth-child(1) {
+    width: 100px;
+    height: 100px;
+    animation-delay: 0s;
+}
+
+.iot-ripple:nth-child(2) {
+    width: 180px;
+    height: 180px;
+    animation-delay: 1s;
+}
+
+.iot-ripple:nth-child(3) {
+    width: 260px;
+    height: 260px;
+    animation-delay: 2s;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0;
+    }
+}
+
+/* Orbiting Icons */
+.iot-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    margin-top: -100px;
+    margin-left: -100px;
+    animation: spin 10s linear infinite;
+}
+
+.iot-orbit-item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: var(--bg-color);
+    border-radius: 50%;
+    box-shadow: var(--neumorphic-out);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-blue);
+}
+
+/* Positioning items on the circle */
+.iot-orbit-item:nth-child(1) {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.iot-orbit-item:nth-child(2) {
+    bottom: 20%;
+    left: 0;
+    transform: translate(-50%, 50%) rotate(0deg);
+}
+
+/* approx */
+.iot-orbit-item:nth-child(3) {
+    bottom: 20%;
+    right: 0;
+    transform: translate(50%, 50%) rotate(0deg);
+}
+
+/* approx */
+
+/* Counter-rotate items so icons stay upright */
+.iot-orbit-item>* {
+    animation: spin-reverse 10s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin-reverse {
+    100% {
+        transform: rotate(-360deg);
+    }
+}
